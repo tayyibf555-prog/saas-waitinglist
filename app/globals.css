@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/* Make dark: variants class-based so OS dark mode doesn't flip the light design. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* CardFlip primary (per-card override via inline --primary) */
+  --primary: #5750e3;
+
+  /* Light canvas — Vercel cleanliness + Superhuman warmth */
+  --paper: #ffffff;
+  --paper-2: #f7f7f5;
+  --ink: #1a1a24;          /* warm near-black, never pure black */
+  --ink-soft: #565667;
+  --ink-faint: #8b8b9a;
+  --line: #ebebf0;
+  --line-strong: #dcdce4;
+
+  /* Stripe indigo accent family */
+  --accent: #533afd;
+  --accent-deep: #4434d4;
+  --accent-press: #2e2b8c;
+  --accent-tint: #eeecff;
+
+  /* Gradient-mesh stops (Stripe signature) */
+  --mesh-cream: #f7ecd6;
+  --mesh-sherbet: #ff9b6b;
+  --mesh-lavender: #c9b4fa;
+  --mesh-indigo: #533afd;
+  --mesh-ruby: #f96bee;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-press: var(--accent-press);
+  --color-accent-tint: var(--accent-tint);
+  --color-primary: var(--primary);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01";
+}
+
+/* Tabular figures so the live counter never jitters (Stripe money-type cue). */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Stripe gradient-mesh backdrop — soft blurred blobs across the upper page. */
+.mesh {
+  background:
+    radial-gradient(38% 48% at 12% 14%, color-mix(in srgb, var(--mesh-lavender) 60%, transparent), transparent 72%),
+    radial-gradient(42% 52% at 78% 10%, color-mix(in srgb, var(--mesh-indigo) 42%, transparent), transparent 72%),
+    radial-gradient(40% 50% at 50% 0%, color-mix(in srgb, var(--mesh-sherbet) 45%, transparent), transparent 70%),
+    radial-gradient(34% 44% at 88% 28%, color-mix(in srgb, var(--mesh-ruby) 34%, transparent), transparent 72%),
+    radial-gradient(46% 56% at 28% 2%, color-mix(in srgb, var(--mesh-cream) 75%, transparent), transparent 72%);
+  filter: blur(28px) saturate(108%);
+}
+
+/* Gradient text for the accent word in the headline. */
+.gradient-text {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--mesh-ruby) 48%, var(--mesh-sherbet) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Vercel-style stacked shadow — never a single heavy drop. */
+.shadow-stack {
+  box-shadow:
+    0 0 0 1px rgba(26, 26, 36, 0.04),
+    0 1px 1px rgba(13, 37, 61, 0.03),
+    0 8px 16px -6px rgba(13, 37, 61, 0.08),
+    0 24px 32px -12px rgba(13, 37, 61, 0.1);
+}
+
+.shadow-soft {
+  box-shadow:
+    0 0 0 1px rgba(26, 26, 36, 0.05),
+    0 1px 2px rgba(13, 37, 61, 0.04);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+}
+
+/* ───────────────────────── v2 (warm / bold) ───────────────────────── */
+.v2 {
+  font-family: var(--font-body-v2), ui-sans-serif, system-ui, sans-serif;
+}
+.font-display-v2 {
+  font-family: var(--font-display-v2), Georgia, serif;
+}
+
+/* Hand-marker highlight behind a headline word (Clay/Notion playfulness). */
+.marker {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.marker > span {
+  position: relative;
+  z-index: 1;
+}
+.marker::before {
+  content: "";
+  position: absolute;
+  inset: 6% -6% 4% -6%;
+  z-index: 0;
+  background: var(--marker-color, #ffb084);
+  border-radius: 8px 10px 9px 7px;
+  transform: rotate(-1.4deg);
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.9) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.pop {
+  animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation: none; }
+}
+
+/* ─────────────────────── v3 (command center) ─────────────────────── */
+.v3 {
+  font-family: var(--font-v3), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Faint engineering grid for the command-center backdrop. */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(17, 23, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 23, 20, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Soft elevation for light command-center cards. */
+.shadow-panel {
+  box-shadow:
+    0 0 0 1px rgba(17, 23, 20, 0.06),
+    0 2px 4px rgba(17, 23, 20, 0.04),
+    0 18px 40px -12px rgba(17, 23, 20, 0.14);
+}
+
+/* v4 (editorial-tech) fonts. Spotlight gradient is applied inline in the component. */
+.v4 {
+  font-family: var(--font-v4), ui-sans-serif, system-ui, sans-serif;
+}
+.font-v4 {
+  font-family: var(--font-v4), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* v5 (money-grade) + v6 (make-it-yours) base fonts. */
+.v5 {
+  font-family: var(--font-v5), ui-sans-serif, system-ui, sans-serif;
+}
+.v6 {
+  font-family: var(--font-v6), ui-sans-serif, system-ui, sans-serif;
+}
+.v7 {
+  font-family: var(--font-v7), ui-sans-serif, system-ui, sans-serif;
+}
+/* v8 = pure Apple: render genuine San Francisco on Apple devices. */
+.v8 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", system-ui, sans-serif;
+}
+/* v9 = pure Wise: heavy geometric display. */
+.v9 {
+  font-family: var(--font-v5), ui-sans-serif, system-ui, sans-serif;
+}
+/* v10 = the showpiece: clean premium grotesk (Geist). */
+.v10 {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+.font-mono-v {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+/* v11 = the grand multi-brand tour. */
+.v11 {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Animated rainbow border + glow for the waitlist pill */
+.rainbow-pill {
+  position: relative;
+  z-index: 0;
+}
+.rainbow-pill::before,
+.rainbow-pill::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  border-radius: 9999px;
+  background: linear-gradient(
+    45deg,
+    #fb0094, #0000ff, #00ff00, #ffff00, #ff0000,
+    #fb0094, #0000ff, #00ff00, #ffff00, #ff0000
+  );
+  background-size: 400%;
+  z-index: -1;
+  animation: rainbow 20s linear infinite;
+}
+.rainbow-pill::after {
+  filter: blur(48px);
+  opacity: 0.12;
+}
+@keyframes rainbow {
+  0% { background-position: 0 0; }
+  50% { background-position: 400% 0; }
+  100% { background-position: 0 0; }
+}
+
+/* Click ripple — pops in bright, holds, then fades on the way out */
+@keyframes rippleExpand {
+  0% { transform: scale(0.1); opacity: 0.85; }
+  75% { opacity: 0.55; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rainbow-pill::before,
+  .rainbow-pill::after { animation: none; }
+}
